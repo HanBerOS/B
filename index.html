@@ -666,11 +666,16 @@ function showAnsLine(itemEl, it){
    批改
    ============================================================ */
 function grade(l){
-  let right = 0, total = 0, wrongItems = [];
+  // 一个空都没写就点批改，不记错题，只提示
+  let filled = 0;
+  $$(".blank", $("#qs")).forEach(inp=>{ if(inp.value.trim()) filled++; });
+  if(!filled){ toast("先写几个空再批改"); return; }
+
+  let right = 0, total = 0, wrongItems = [], recorded = 0;
   $$(".item", $("#qs")).forEach(itemEl=>{
     const qi = +itemEl.dataset.qi;
     const it = l.items[qi];
-    let itemOK = true, anyWrong = false;
+    let itemOK = true, anyWrong = false, anyFilled = false;
     const myWrong = [];
     $$(".blank", itemEl).forEach(inp=>{
       const bi = +inp.dataset.bi;
@@ -684,11 +689,12 @@ function grade(l){
         itemOK = false; anyWrong = true;
         if(inp.value.trim()) myWrong.push(`${circ(bi)}${inp.value.trim()}`);
       }
+      if(inp.value.trim()) anyFilled = true;
     });
     itemEl.classList.toggle("has-bad", anyWrong);
     if(anyWrong){ wrongItems.push({qi, it}); showAnsLine(itemEl, it); }
     else { const old = itemEl.querySelector(".ansline"); if(old) old.remove(); }
-    // 记录/维护错题本
+    // 记录/维护错题本（整题没写的不进错题本，避免噪音）
     const k = itemKey(l.id, qi);
     if(itemOK){
       if(S.wrong[k]){
@@ -696,7 +702,7 @@ function grade(l){
         if(S.wrong[k].ok >= 2){ delete S.wrong[k]; }
         else { S.wrong[k].lastOK = Date.now(); }
       }
-    }else{
+    }else if(anyFilled){
       const prev = S.wrong[k];
       S.wrong[k] = {
         sid:S.sub, lid:l.id, qi,
@@ -705,6 +711,7 @@ function grade(l){
         last:Date.now(),
         my:myWrong.join(" / ")
       };
+      recorded++;
     }
   });
 
@@ -717,8 +724,8 @@ function grade(l){
   box.className = "score show";
   box.innerHTML = `
     <span class="big ${pct>=90?"":"warn"}">${pct} 分</span>
-    <span class="sub2">对 ${right} / ${total} 空${total-right?`，错的 ${total-right} 空已标红并给出答案`:""}</span>
-    ${wrongItems.length?`<span class="sub2">其中 ${wrongItems.length} 道题已记入错题本</span>`:``}`;
+    <span class="sub2">对 ${right} / ${total} 空${total-right?`，其余已标红并给出答案`:""}</span>
+    ${recorded?`<span class="sub2">其中 ${recorded} 道已记入错题本</span>`:``}`;
   renderSide();
   updateWrongCount();
   if(total-right===0) toast("全对，这课可以过了");
