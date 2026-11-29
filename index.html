@@ -2,317 +2,947 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>氧气·二氧化碳 性质填空（第一课时）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>化学练习 · 五合一题库</title>
 <style>
   :root{
-    --ink:#111;
-    --ans:#c0392b;
+    --ink:#15171a;
+    --ink2:#4a5058;
+    --ink3:#8b929c;
+    --line:#dfe3e8;
+    --bg:#f2f4f6;
     --paper:#fff;
-    --line:#333;
+    --ok:#137a3f;
+    --okbg:#eaf6ef;
+    --bad:#c0392b;
+    --badbg:#fdeeec;
+    --accent:#15171a;
+    font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
   }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:#e9ecef;
-    color:var(--ink);
-    font-family:"Songti SC","SimSun","STSong","Noto Serif SC",serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .page{
-    width:210mm;
-    min-height:297mm;
-    margin:24px auto;
-    padding:16mm 15mm 18mm;
-    background:var(--paper);
-    box-shadow:0 6px 28px rgba(0,0,0,.14);
-  }
-  h1{
-    font-size:19px;
-    font-weight:700;
-    letter-spacing:.5px;
-    text-align:center;
-    margin:0 0 4px;
-  }
-  .sub{
-    text-align:center;
-    font-size:12px;
-    color:#777;
-    margin:0 0 14px;
-  }
-  .meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:16px 26px;
-    font-size:13.5px;
-    margin:0 0 6px;
-  }
-  .who{display:flex;gap:26px;flex-wrap:wrap;}
-  .meta .u{display:inline-block;width:76px;border-bottom:1px solid var(--line);height:1.05em;}
-  h2{
-    font-size:14.5px;
-    font-weight:700;
-    margin:18px 0 2px;
-    letter-spacing:.3px;
-  }
-  .qs{
-    counter-reset:q;
-    font-size:13.8px;
-    line-height:2.05;
-  }
-  .item{
-    counter-increment:q;
-    padding-left:2.15em;
-    text-indent:-2.15em;
-    text-align:left;
-    margin:0;
-  }
-  .item::before{
-    content:counter(q) "\FF0E";
-    font-weight:600;
-  }
-  /* 空格：答案直接藏在里面，默认透明，只显示一条下划线 */
-  .b{
-    display:inline-block;
-    min-width:3.2em;
-    padding:0 .2em;
-    text-align:center;
-    text-indent:0;
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{background:var(--bg);color:var(--ink);font-size:15px;}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+  input{font:inherit;color:inherit;}
+
+  /* ---------- 顶栏 ---------- */
+  .top{
+    position:sticky;top:0;z-index:30;
+    background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
-    color:transparent;
-    line-height:1.55;
-    white-space:nowrap;
-    vertical-align:baseline;
   }
-  body.reveal .b{
-    color:var(--ans);
-    border-bottom-color:var(--ans);
+  .top-in{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1180px;margin:0 auto;}
+  .brand{font-family:"Songti SC","SimSun",serif;font-size:17px;font-weight:700;letter-spacing:.5px;white-space:nowrap;}
+  .brand small{display:block;font-size:11px;font-weight:400;color:var(--ink3);letter-spacing:0;font-family:inherit;}
+  .subs{display:flex;gap:4px;margin-left:8px;flex:1;overflow-x:auto;scrollbar-width:none;}
+  .subs::-webkit-scrollbar{display:none;}
+  .sub-tab{
+    padding:6px 12px;border-radius:8px;font-size:13.5px;color:var(--ink2);
+    white-space:nowrap;border:1px solid transparent;flex:none;
   }
-  .cond{
-    font-size:.92em;
-    letter-spacing:.5px;
-    padding:0 .15em;
-    white-space:nowrap;
+  .sub-tab:hover{background:#f0f2f5;}
+  .sub-tab.on{background:var(--accent);color:#fff;font-weight:600;}
+  .sub-tab.dis{color:#b6bcc4;}
+  .top-actions{display:flex;gap:6px;align-items:center;}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 11px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;font-size:13px;color:var(--ink2);white-space:nowrap;
+  }
+  .pill:hover{border-color:#c9cfd6;color:var(--ink);}
+  .pill b{color:var(--bad);font-weight:600;}
+
+  /* ---------- 布局 ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 14px 40px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:18px;}
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr;} }
+
+  /* 侧栏 */
+  .side{
+    padding-top:18px;font-size:13px;
+  }
+  .unit{margin-bottom:12px;}
+  .unit-name{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:4px 6px;color:var(--ink3);font-size:11.5px;letter-spacing:.5px;
+  }
+  .lesson-btn{
+    display:flex;align-items:center;gap:8px;width:100%;
+    padding:9px 10px;border-radius:9px;text-align:left;color:var(--ink2);
+    line-height:1.35;
+  }
+  .lesson-btn:hover{background:#eceff2;color:var(--ink);}
+  .lesson-btn.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);color:var(--ink);font-weight:600;border:1px solid var(--line);}
+  .dot{width:7px;height:7px;border-radius:50%;background:#c8ced6;flex:none;}
+  .dot.g{background:var(--ok);}
+  .dot.y{background:#d08700;}
+  .lesson-btn .cnt{margin-left:auto;font-size:11px;color:var(--ink3);font-weight:400;}
+  @media (max-width:900px){
+    .side{display:none;padding-top:6px;}
+    .side.open{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;}
   }
 
-  /* 文字表达式箭头：条件写在上方，箭头贯穿 */
+  /* 主区 */
+  .main{padding-top:18px;min-width:0;}
+  .sheet{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px 30px;box-shadow:0 8px 28px rgba(20,25,35,.06);
+  }
+  @media (max-width:900px){ .sheet{padding:18px 16px 22px;border-radius:12px;} }
+
+  .title{
+    font-family:"Songti SC","SimSun",serif;
+    font-size:20px;font-weight:700;letter-spacing:.4px;margin:0 0 4px;
+  }
+  .subline{font-size:12px;color:var(--ink3);margin:0 0 16px;}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;font-size:13.5px;color:var(--ink2);
+  }
+  .btn:hover{border-color:#c8ced6;color:var(--ink);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .btn.primary:hover{opacity:.88;color:#fff;}
+  .btn.ghost{border-color:transparent;background:#f2f4f6;}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .spacer{flex:1;}
+
+  .score{
+    display:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;
+    background:var(--okbg);border:1px solid #cfe8d8;font-size:13.5px;color:var(--ok);
+    align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .score.show{display:flex;}
+  .score .big{font-size:19px;font-weight:700;letter-spacing:.3px;}
+  .score .warn{color:var(--bad);}
+  .score .sub2{color:var(--ink2);}
+
+  .qs{margin-top:18px;counter-reset:q;font-family:"Songti SC","SimSun","STSong",serif;font-size:14.5px;}
+  .item{
+    counter-increment:q;position:relative;
+    padding:6px 1.7em 6px 2.05em;text-indent:-2.05em;line-height:2.15;
+    border-bottom:1px dashed #eceff2;
+  }
+  .item:last-child{border-bottom:none;}
+  .item .no{font-weight:600;}
+  .item .no::after{content:"．";}
+  .item .star{
+    text-indent:0;position:absolute;right:0;top:7px;
+    font-size:14px;color:#cfd5dc;padding:2px 4px;line-height:1;
+  }
+  .item .star.on{color:#d08700;}
+  .item.has-bad .star{color:#e4a2a2;}
+
+  .blank{
+    display:inline-block;vertical-align:baseline;
+    border:none;border-bottom:1.4px solid #5b636d;
+    background:transparent;text-align:center;
+    padding:0 .15em;margin:0 .1em;
+    line-height:1.7;border-radius:0;
+    font-family:inherit;font-size:inherit;
+    color:var(--ink);outline:none;
+  }
+  .blank:focus{border-bottom-color:var(--accent);background:#fbfcfd;}
+  .blank.ok{border-bottom-color:var(--ok);color:var(--ok);}
+  .blank.bad{border-bottom-color:var(--bad);color:var(--bad);}
+  .ansline{
+    display:block;text-indent:0;margin:2px 0 4px 2.05em;
+    font-family:"PingFang SC",sans-serif;font-size:12px;line-height:1.7;
+    color:#8a6a68;letter-spacing:.2px;
+  }
+  .ansline b{color:var(--bad);font-weight:500;}
+  .ansline .sep{color:#d5c3c1;padding:0 4px;}
+
   .ar{
-    position:relative;
-    display:inline-block;
-    width:2.9em;
-    height:1em;
-    margin:0 .45em;
-    vertical-align:-.05em;
+    position:relative;display:inline-block;width:2.7em;height:1em;
+    margin:0 .42em;vertical-align:-.05em;
   }
-  .ar::before{
-    content:"";
-    position:absolute;
-    left:0;right:0;top:calc(50% + 2px);
-    border-top:1px solid #111;
-  }
+  .ar::before{content:"";position:absolute;left:0;right:0;top:calc(50% + 2px);border-top:1px solid #333;}
   .ar::after{
-    content:"";
-    position:absolute;
-    right:-1px;top:calc(50% - 2.5px);
-    border-left:5px solid #111;
-    border-top:3.5px solid transparent;
-    border-bottom:3.5px solid transparent;
+    content:"";position:absolute;right:-1px;top:calc(50% - 2.5px);
+    border-left:5px solid #333;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;
     width:0;height:0;
   }
   .ar i{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    bottom:calc(50% + 1px);
-    font-style:normal;
-    font-size:.72em;
-    line-height:1.1;
-    letter-spacing:.3px;
-    white-space:nowrap;
-    background:#fff;
-    padding:0 2px;
+    position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(50% + 1px);font-style:normal;font-size:.7em;line-height:1.1;
+    white-space:nowrap;background:#fff;padding:0 2px;letter-spacing:.3px;
   }
-  .keep{white-space:nowrap;}
-  .expr{white-space:nowrap;}
-  .lbl{white-space:nowrap;}
-  .tip{
-    font-size:11.5px;
-    color:#666;
-    margin:10px 0 0;
-    line-height:1.7;
-    border-left:3px solid #ddd;
-    padding-left:8px;
-  }
-  .toolbar{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-family:-apple-system,"PingFang SC",sans-serif;
-    font-size:12.5px;
-    color:#444;
-    background:#f7f8fa;
-    border:1px solid #e3e6ea;
-    border-radius:8px;
-    padding:4px 10px;
-  }
-  .toolbar label{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
-  .toolbar input{accent-color:#c0392b;cursor:pointer;}
-  .toolbar button{
-    font:inherit;
-    padding:4px 10px;
-    border:1px solid #d7dbe0;
-    border-radius:7px;
-    background:#fff;
-    cursor:pointer;
-  }
-  .toolbar button:hover{background:#f5f6f8;}
-  .toolbar .hint{color:#888;font-size:11.5px;}
 
+  .empty{
+    padding:44px 20px;text-align:center;color:var(--ink3);font-size:13.5px;line-height:1.9;
+  }
+  .empty h3{font-family:"Songti SC",serif;color:var(--ink);font-size:16px;margin:0 0 6px;}
+
+  /* 错题本 */
+  .wb-item{
+    padding:14px 0;border-bottom:1px dashed #eceff2;
+    font-family:"Songti SC","SimSun",serif;font-size:14px;line-height:1.95;
+  }
+  .wb-item .meta{
+    font-family:"PingFang SC",sans-serif;font-size:11.5px;color:var(--ink3);
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2px;
+  }
+  .wb-item .meta .n{color:var(--bad);}
+  .wb-item .your{color:var(--bad);}
+  .wb-item .right{color:var(--ok);}
+  .wb-item .acts{display:flex;gap:8px;margin-top:6px;font-family:"PingFang SC",sans-serif;}
+  .mini{border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:12px;color:var(--ink2);}
+  .mini:hover{border-color:#c8ced6;color:var(--ink);}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+    background:#1d2024;color:#fff;font-size:13px;padding:10px 16px;border-radius:9px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:80vw;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .printonly{display:none;}
+  .mbar{display:none;}
+
+  /* 手机：顶栏换行 + 底部操作条 */
+  @media (max-width:900px){
+    .top-in{flex-wrap:wrap;gap:8px;padding:8px 12px;}
+    .brand{font-size:15px;}
+    .brand small{display:none;}
+    .top-actions{order:2;margin-left:auto;}
+    .subs{order:3;flex:1 1 100%;margin-left:0;}
+    .qs{font-size:13.8px;line-height:2.05;}
+    .blank{max-width:11em;}
+    .mbar{
+      position:fixed;left:0;right:0;bottom:0;z-index:40;
+      display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.94);
+      -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);
+    }
+    .mbar .btn{flex:1;justify-content:center;padding:11px 14px;}
+    body{padding-bottom:64px;}
+    .toast{bottom:78px;}
+  }
   @media print{
     @page{size:A4;margin:14mm 13mm;}
     body{background:#fff;}
-    .page{
-      width:auto;
-      min-height:0;
-      margin:0;
-      padding:0;
-      box-shadow:none;
-    }
-    .toolbar{display:none !important;}
-    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-    h2{break-after:avoid;}
+    .top,.side,.bar,.score,.toast,.item .star,.mbar{display:none !important;}
+    .wrap{display:block;max-width:none;padding:0;}
+    .main{padding:0;}
+    .sheet{border:none;box-shadow:none;padding:0;border-radius:0;}
     .item{break-inside:avoid;}
-  }
-  @media (max-width:820px){
-    .page{width:auto;min-height:0;margin:12px;padding:16px 14px;}
-    .meta{justify-content:flex-start;gap:16px;}
+    .ansline{display:none;}
+    .blank{border-bottom:1px solid #333;color:transparent;}
   }
 </style>
 </head>
 <body>
 
-<div class="page">
-
-  <h1>氧气·二氧化碳 性质填空（第一课时）</h1>
-  <p class="sub">依据课堂笔记整理 · 填空题用于背诵自测</p>
-
-  <div class="meta">
-    <div class="toolbar">
-      <label><input type="checkbox" id="reveal"> 显示答案</label>
-      <span class="hint">按 A 键切换</span>
-      <button type="button" onclick="window.print()">打印</button>
-    </div>
-    <div class="who">
-      <span>班级：<span class="u"></span></span>
-      <span>姓名：<span class="u"></span></span>
+<div class="top">
+  <div class="top-in">
+    <div class="brand">练习册<small>五合一 · 本地保存</small></div>
+    <div class="subs" id="subs"></div>
+    <div class="top-actions">
+      <button class="pill" id="btnMenu" style="display:none">目录</button>
+      <button class="pill" id="btnMark">标记 <b id="mcount">0</b></button>
+      <button class="pill" id="btnWrong">错题本 <b id="wcount">0</b></button>
+      <button class="pill" id="btnExport">导出记录</button>
     </div>
   </div>
-
-  <div class="qs">
-
-    <h2>一、氧气的物理性质</h2>
-
-    <p class="item">通常状况下，氧气是<span class="b">无</span>色<span class="b">无</span>味的气体。</p>
-
-    <p class="item">氧气的密度比空气<span class="b">略大</span>。</p>
-
-    <p class="item">氧气<span class="b">不易</span>溶于水。</p>
-
-    <p class="item">在 -183 ℃ 时，氧气变为<span class="b">淡蓝</span>色液体。</p>
-
-    <h2>二、氧气的化学性质</h2>
-
-    <p class="item">木炭在空气中燃烧，<span class="b">发红（红热）</span>；在氧气中燃烧更剧烈，发出<span class="b">白光</span>。</p>
-
-    <p class="item">木炭燃烧的文字表达式：<span class="expr"><span class="b">碳</span> + <span class="b">氧气</span><span class="ar"><i>点燃</i></span><span class="b">二氧化碳</span>。</span></p>
-
-    <p class="item">铁丝在空气中加热，只能<span class="b">红热</span>；在氧气中则<span class="b">剧烈燃烧</span>、<span class="b">火星四射</span>，放出<span class="b">大量热</span>，生成<span class="b">黑</span>色固体。</p>
-
-    <p class="item">铁丝燃烧的文字表达式：<span class="expr"><span class="b">铁</span> + <span class="b">氧气</span><span class="ar"><i>点燃</i></span><span class="b">四氧化三铁</span>。</span></p>
-
-    <p class="item">集气瓶底部要放少量<span class="b">水</span>或<span class="b">细沙</span>，目的是防止<span class="b">高温熔融物</span>溅落，<span class="b">炸裂瓶底</span>。</p>
-
-    <p class="item">铁丝使用前要<span class="b">打磨</span>，目的是除去表面的<span class="b">氧化膜</span>。</p>
-
-    <p class="item">铁丝下端系一根火柴，作用是<span class="b">引燃铁丝</span>。</p>
-
-    <p class="item">铁丝在氧气中燃烧失败，可能的原因是<span class="b">氧气不纯</span>。</p>
-
-    <p class="item">加热的目的：使温度达到可燃物的<span class="b">着火点</span>；增大氧气浓度，是为了使氧气与木炭<span class="b">充分接触</span>，反应完全。</p>
-
-    <h2>三、氧化反应</h2>
-
-    <p class="item">氧化反应是指物质与<span class="b">氧</span>发生的反应。</p>
-
-    <h2>四、二氧化碳的物理性质</h2>
-
-    <p class="item">通常状况下，二氧化碳是<span class="b">无</span>色<span class="b">无</span>味的气体，密度比空气<span class="b">大</span>。</p>
-
-    <p class="item">二氧化碳<span class="b">能</span>溶于水。</p>
-
-    <p class="item">固态二氧化碳俗称<span class="b">干冰</span>，升华时<span class="b">吸收</span>大量的热，可用于<span class="b">人工降雨</span>、<span class="b">舞台烟雾</span>。</p>
-
-    <p class="item">干冰升华使周围温度降低，空气中的水蒸气<span class="b">冷凝</span>成小水滴，形成<span class="b">白雾</span>。</p>
-
-    <h2>五、二氧化碳的化学性质</h2>
-
-    <p class="item">一般情况下，二氧化碳<span class="b">不能</span>燃烧，也<span class="b">不支持</span>燃烧。</p>
-
-    <p class="item">把二氧化碳倒入放有阶梯蜡烛的烧杯中，<span class="b">下层</span>的蜡烛先熄灭，说明二氧化碳密度比空气<span class="b">大</span>，且具有<span class="b">不燃烧</span>、<span class="b">不支持燃烧</span>的性质。</p>
-
-    <p class="item">二氧化碳与水反应生成<span class="b">碳酸</span>，<span class="lbl">文字表达式：</span><span class="expr"><span class="b">二氧化碳</span> + <span class="b">水</span><span class="ar"></span><span class="b">碳酸</span>。</span></p>
-
-    <p class="item">碳酸能使紫色石蕊溶液变<span class="b">红</span>。</p>
-
-    <p class="item">检验二氧化碳用<span class="b">澄清石灰水</span>，现象是<span class="b">石灰水变浑浊</span>（生成白色沉淀），<span class="lbl">文字表达式：</span><span class="expr"><span class="b">二氧化碳</span> + <span class="b">氢氧化钙</span><span class="ar"></span><span class="b">碳酸钙</span> + <span class="b">水</span>。</span></p>
-
-    <p class="item">碳酸不稳定，受热易分解，<span class="lbl">文字表达式：</span><span class="expr"><span class="b">碳酸</span><span class="ar"><i>加热</i></span><span class="b">水</span> + <span class="b">二氧化碳</span>。</span></p>
-
-    <p class="item">二氧化碳与灼热的碳反应，<span class="lbl">文字表达式：</span><span class="expr"><span class="b">二氧化碳</span> + <span class="b">碳</span><span class="ar"><i>高温</i></span><span class="b">一氧化碳</span>，该反应<span class="b">吸收</span>热量。</span></p>
-
-  </div>
-
-  <p class="tip">背诵方法：①先遮住答案，按编号顺序口述；②只卡在“现象 + 结论”两句（如“火星四射—生成黑色固体”）；③文字表达式按“反应物—条件—生成物”三段背；④每个实验都追问“为什么这样做”（瓶底放水或细沙、铁丝先打磨、先熄灭的是下层蜡烛）。</p>
-
 </div>
 
+<div class="wrap">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  const box = document.getElementById('reveal');
-  function sync(){ document.body.classList.toggle('reveal', box.checked); }
-  box.addEventListener('change', sync);
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'a' || e.key === 'A') {
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
-      box.checked = !box.checked; sync();
+/* ============================================================
+   数据：科目 → 单元 → 课时 → 题目
+   q 里 {} 是空格，[[点燃]] 这类是反应条件箭头
+   a 是标准答案；多个可接受写法用 | 分隔
+   ============================================================ */
+const DATA = {
+  chem:{
+    name:"化学",
+    units:[
+      {
+        name:"第一单元 走进化学世界",
+        lessons:[
+          {
+            id:"chem-l1", name:"物质的变化和性质",
+            items:[
+              {q:"实验前、实验后都要观察物质的种类、颜色、状态、气味；实验中还要观察条件、光、热、{}、{}。", a:["气体","沉淀"]},
+              {q:"镁带燃烧：放热，发出{}，生成{}粉末状固体。", a:["耀眼的白光","白色"]},
+              {q:"化学变化：{}的变化。", a:["有新物质生成"]},
+              {q:"物理变化包括三种形式：①{}变化　②{}变化　③{}变化。", a:["形态","能量","三态"]},
+              {q:"物理变化与化学变化的联系：化学变化中常伴随{}发生。", a:["物理变化"]},
+              {q:"蜡烛燃烧时，蜡烛熔化属于{}变化，蜡烛燃烧属于{}变化。", a:["物理","化学"]},
+              {q:"判断化学变化的唯一依据是{}；发光、放热等现象{}作为判断依据。", a:["是否有新物质生成","不能"]},
+              {q:"化学性质要通过{}才能表现出来，如可燃性、助燃性、氧化性、还原性、毒性、腐蚀性、酸性、碱性、稳定性。", a:["化学变化"]},
+              {q:"物理性质{}通过化学变化就能表现，如颜色、气味、状态、密度、硬度、导电性、导热性、沸点、熔点、延展性、挥发性、吸附性、溶解性。", a:["不需要"]},
+              {q:"性质与变化、用途的关系：变化{}性质，性质{}变化；性质{}用途，用途{}性质。（填“决定”或“体现”）", a:["体现","决定","决定","体现"]},
+              {q:"描述性质常用“能、{}、易”等词；如“酒精易挥发”描述的是{}性质，“酒精挥发”发生的是{}变化。", a:["可以","物理","物理"]}
+            ]
+          },
+          {
+            id:"chem-l2", name:"走进化学实验室",
+            items:[
+              {q:"固体药品存放在{}瓶中，液体药品存放在{}瓶中。", a:["广口","细口"]},
+              {q:"取用粉末状固体用{}或{}，口诀是{}。", a:["药匙","纸槽","一横二送三直立"]},
+              {q:"取用块状固体用{}，口诀是{}，这样做的目的是防止{}。", a:["镊子","一横二放三慢竖","砸坏试管底部"]},
+              {q:"见光易分解的药品应放在{}瓶中。", a:["棕色"]},
+              {q:"倾倒液体时，瓶塞要{}，标签要{}，瓶口紧挨试管口，试管{}。", a:["倒放","朝向手心","略倾斜"]},
+              {q:"取用少量液体用{}，操作时要{}；不能{}，也不能{}。", a:["胶头滴管","竖直悬空","平放或倒放","伸入试管"]},
+              {q:"滴管用完后要{}（滴瓶上的滴管除外）。", a:["清洗"]},
+              {q:"称量固体药品用{}，操作时遵循{}的原则。", a:["托盘天平","左物右码"]},
+              {q:"有腐蚀性的药品要放在{}中称量。", a:["烧杯"]},
+              {q:"量筒的规格表示它{}；选择量筒时按就近原则，量程要{}待量液体的体积。", a:["一次能量取的最大体积","略大于"]},
+              {q:"量取一定体积的液体：先{}至接近刻度线，再用{}逐滴滴加至{}。", a:["倾倒","胶头滴管","与刻度线相平"]},
+              {q:"量筒读数时，量筒要{}，视线要与{}齐平。", a:["放平","凹液面最低处"]},
+              {q:"实验结束后，废液倒入{}，废固放入{}，不能{}。", a:["废液缸","指定容器","放回原瓶"]},
+              {q:"仪器洗净的标准：内壁附着的水{}。", a:["既不聚成水滴，也不成股流下"]},
+              {q:"溶解时用{}和{}，玻璃棒的作用是{}。", a:["烧杯","玻璃棒","搅拌，加快溶解"]},
+              {q:"过滤的原理：让液体通过有孔隙的{}，把{}分离出来。", a:["滤纸","不溶性固体和液体"]},
+              {q:"过滤需要的主要仪器：铁架台、烧杯、{}、{}。", a:["漏斗","玻璃棒"]},
+              {q:"过滤操作的口诀是{}。", a:["一贴二低三靠"]},
+              {q:"“一贴”指{}紧贴漏斗内壁；如果没有贴紧（留有气泡），会使{}。", a:["滤纸","过滤速度变慢"]},
+              {q:"“二低”指{}低于漏斗边缘，{}低于滤纸边缘。", a:["滤纸边缘","液面"]},
+              {q:"“三靠”指烧杯尖嘴紧靠{}，玻璃棒下端轻靠{}处，漏斗下端尖嘴紧靠{}。", a:["玻璃棒","三层滤纸","烧杯内壁"]},
+              {q:"蒸发的原理：通过{}，把溶剂蒸发出去。", a:["加热"]},
+              {q:"蒸发需要的主要仪器：铁架台、酒精灯、{}、玻璃棒、坩埚钳、{}。", a:["蒸发皿","陶土网"]},
+              {q:"蒸发时要用玻璃棒不断{}，目的是防止{}。", a:["搅拌","液滴飞溅"]},
+              {q:"当有{}析出时停止加热，用{}把液体蒸干。", a:["大量晶体","余热"]},
+              {q:"产率 = {}质量 ÷ {}质量 × 100%。", a:["实际","理论"]},
+              {q:"玻璃棒的作用：溶解时{}；过滤时{}；蒸发时{}；蒸发结束后{}。", a:["搅拌，加快溶解","引流","搅拌，使受热均匀","转移固体"]},
+              {q:"酒精灯的火焰分为{}、{}、{}，加热时用{}，因为它的{}最高。", a:["外焰","内焰","焰心","外焰","温度"]},
+              {q:"熄灭酒精灯要用{}盖灭。", a:["灯帽"]},
+              {q:"能直接加热的仪器有试管、{}、燃烧匙、坩埚；不能直接加热的有{}、锥形瓶，加热时要垫{}。", a:["蒸发皿","烧杯","陶土网"]},
+              {q:"给试管中的固体加热，试管口要{}，防止{}倒流使试管炸裂。", a:["略向下倾斜","冷凝水"]},
+              {q:"给试管中的液体加热，试管与桌面约成{}角，目的是{}。", a:["45°","增大受热面积"]}
+            ]
+          }
+        ]
+      },
+      {
+        name:"第二单元 我们周围的空气",
+        lessons:[
+          {
+            id:"chem-l3", name:"空气（空气中氧气含量的测定）",
+            items:[
+              {q:"拉瓦锡实验的文字表达式：汞 + 氧气[[加热]]{}。", a:["氧化汞"]},
+              {q:"红磷燃烧的文字表达式：{} + 氧气[[点燃]]五氧化二磷；产物 P₂O₅ 是{}色固体。", a:["红磷","白"]},
+              {q:"红磷燃烧的现象：放热，生成大量的{}。", a:["白烟"]},
+              {q:"冷却后打开止水夹，烧杯中的水{}进入瓶中，上升到约占瓶体积的{}。", a:["倒流","1/5|五分之一"]},
+              {q:"水倒流的原因：红磷燃烧消耗氧气，瓶内气体体积{}，压强{}，在大气压作用下把水压入。", a:["减小","减小"]},
+              {q:"该实验的结论：空气中氧气约占{}（体积）。", a:["1/5|五分之一"]},
+              {q:"剩余气体的验证：红磷{}，说明氮气不支持燃烧；水只上升到一定高度，说明氮气{}溶于水。", a:["熄灭","难"]},
+              {q:"药品选择的要求：只能与{}反应、不产生其他{}、生成物不是{}、反应物要{}。", a:["氧气","气体","气体","过量"]},
+              {q:"误差分析：气密性不好→偏{}；红磷量不足→偏{}；未冷却就打开止水夹→偏{}；红磷伸入过慢→偏{}。", a:["小","小","小","大"]},
+              {q:"压强变化曲线：A→B 段压强{}，因为红磷燃烧{}、气体受热膨胀；B→C 段压强{}，因为氧气被消耗，且冷却后气体体积减小。", a:["增大","放热","减小"]},
+              {q:"空气的成分：氮气、{}、二氧化碳、{}、水蒸气（约占 0.03%）。", a:["氧气","稀有气体"]},
+              {q:"氮气：化学性质{}，可作{}；液氮可用于{}；还能制氮肥和炸药。", a:["不活泼","保护气","制冷"]},
+              {q:"稀有气体：通电发光可制{}；氦气密度小，可充{}；性质不活泼，可作{}。", a:["霓虹灯","气球、飞艇","保护气"]},
+              {q:"空气的污染物有{}、{}（引起温室效应）等；酸雨主要由{}、氮氧化物引起。", a:["可吸入颗粒物","二氧化碳","二氧化硫"]}
+            ]
+          },
+          {
+            id:"chem-l4", name:"氧气",
+            items:[
+              {q:"通常状况下，氧气是{}色{}味的气体。", a:["无","无"]},
+              {q:"氧气的密度比空气{}。", a:["略大"]},
+              {q:"氧气{}溶于水。", a:["不易"]},
+              {q:"在 -183 ℃ 时，氧气变为{}色液体。", a:["淡蓝"]},
+              {q:"木炭在空气中燃烧，{}；在氧气中燃烧更剧烈，发出{}。", a:["发红|红热","白光"]},
+              {q:"木炭燃烧的文字表达式：{} + 氧气[[点燃]]二氧化碳。", a:["碳"]},
+              {q:"铁丝在空气中加热，只能{}；在氧气中则{}、{}，放出{}，生成{}色固体。", a:["红热","剧烈燃烧","火星四射","大量热","黑"]},
+              {q:"铁丝燃烧的文字表达式：{} + 氧气[[点燃]]四氧化三铁。", a:["铁"]},
+              {q:"集气瓶底部要放少量{}或{}，目的是防止{}溅落，{}。", a:["水","细沙","高温熔融物","炸裂瓶底"]},
+              {q:"铁丝使用前要{}，目的是除去表面的{}。", a:["打磨","氧化膜"]},
+              {q:"铁丝下端系一根火柴，作用是{}。", a:["引燃铁丝"]},
+              {q:"铁丝在氧气中燃烧失败，可能的原因是{}。", a:["氧气不纯"]},
+              {q:"加热的目的：使温度达到可燃物的{}；增大氧气浓度，是为了使氧气与木炭{}，反应完全。", a:["着火点","充分接触"]},
+              {q:"氧化反应是指物质与{}发生的反应。", a:["氧"]}
+            ]
+          }
+        ]
+      },
+      {
+        name:"第四单元 物质构成的奥秘",
+        lessons:[
+          {
+            id:"chem-l5", name:"元素",
+            items:[
+              {q:"物质由{}组成；同一种元素可以存在于{}的物质中，如铁钉、血液、菠菜中都含有{}元素。", a:["元素","不同","铁"]},
+              {q:"元素符号的书写规则是{}。", a:["一大二小"]},
+              {q:"元素的中文名称：金属元素一般有“{}”旁（汞是{}态金属）；固态非金属有“{}”旁；液态非金属有“{}”旁，如溴。", a:["钅","液","石","氵"]},
+              {q:"化学式：用{}和{}表示物质组成的式子。", a:["元素符号","数字"]},
+              {q:"由 H₂O 可以得到的信息：①水由{}、{}两种元素组成；②1 个水分子由{}个氢原子和{}个氧原子构成。", a:["氢","氧","2","1"]},
+              {q:"表示化学反应要用文字表达式，写清{}、{}和{}。", a:["反应物","条件","生成物"]},
+              {q:"石蜡在空气中燃烧的文字表达式：石蜡 + 氧气[[点燃]]{}。", a:["二氧化碳"]},
+              {q:"水在一定条件下生成氢气和氧气：水[[通电]]{} + 氧气。", a:["氢气"]}
+            ]
+          },
+          {
+            id:"chem-l6", name:"化学式与化合价",
+            items:[
+              {q:"纯净物：由{}物质组成；混合物：由{}物质组成。", a:["一种","两种或两种以上"]},
+              {q:"空气、海水、矿泉水以及各种溶液都属于{}。", a:["混合物"]},
+              {q:"单质：由{}元素组成的纯净物；化合物：由{}元素组成的纯净物。", a:["同种","两种或两种以上"]},
+              {q:"氧化物：由{}种元素组成，其中一种是{}元素的化合物。", a:["两","氧"]},
+              {q:"金属氧化物由{}元素和氧元素组成；非金属氧化物由{}元素和氧元素组成。", a:["金属","非金属"]},
+              {q:"化学式书写的步骤：①找出{}；②一般把{}价的元素写在左边；③把化合价交叉写在元素符号的{}；④把数字{}。", a:["元素符号","正","右下角","化简|约简"]},
+              {q:"由化合价写化学式：+2、-2 → {}（氧化镁）；+3、-2 → {}（氧化铝）；+1、-2 → {}（氧化钠）。", a:["MgO","Al₂O₃|Al2O3","Na₂O|Na2O"]},
+              {q:"+1、-1 → {}（氯化银）；+2、-1 → {}（氯化锌）；+3、-1 → {}（氯化铝）。", a:["AgCl","ZnCl₂|ZnCl2","AlCl₃|AlCl3"]},
+              {q:"非金属氧化物命名：从{}往{}读作“某化某”；非金属元素个数为{}时不读“一”。", a:["右","左","1"]},
+              {q:"读名称：CO₂ 读作{}；P₂O₅ 读作{}。", a:["二氧化碳","五氧化二磷"]},
+              {q:"化合物中各元素化合价的代数和为{}；单质中元素的化合价为{}。", a:["零","零"]},
+              {q:"单质化学式：金属、稀有气体、固态非金属直接用{}表示（如 Fe、He、C、S）；其他非金属单质在元素符号右下角写{}（如 O₂、H₂、N₂、Cl₂）。", a:["元素符号","2"]},
+              {q:"化合价口诀：一价{}氢钾钠银；二价氧{}镁锌钡；三价{}；四价硅；五价磷；二三{}、二四碳；二四六{}都齐；铜汞二价最常见。", a:["氯","钙","铝","铁","硫"]}
+            ]
+          }
+        ]
+      },
+      {
+        name:"第六单元 碳和碳的氧化物",
+        lessons:[
+          {
+            id:"chem-l7", name:"二氧化碳",
+            items:[
+              {q:"通常状况下，二氧化碳是{}色{}味的气体，密度比空气{}。", a:["无","无","大"]},
+              {q:"二氧化碳{}溶于水。", a:["能"]},
+              {q:"固态二氧化碳俗称{}，升华时{}大量的热，可用于{}。", a:["干冰","吸收","人工降雨"]},
+              {q:"干冰升华使周围温度降低，空气中的水蒸气{}成小水滴，形成{}。", a:["冷凝","白雾"]},
+              {q:"一般情况下，二氧化碳{}燃烧，也{}燃烧。", a:["不能","不支持"]},
+              {q:"把二氧化碳倒入放有阶梯蜡烛的烧杯中，{}的蜡烛先熄灭，说明二氧化碳密度比空气{}，且具有{}、{}的性质。", a:["下层","大","不燃烧","不支持燃烧"]},
+              {q:"二氧化碳与水反应生成{}，文字表达式：{} + 水[[ ]]碳酸。", a:["碳酸","二氧化碳"]},
+              {q:"碳酸能使紫色石蕊溶液变{}。", a:["红"]},
+              {q:"检验二氧化碳用{}，现象是{}（生成白色沉淀），文字表达式：二氧化碳 + {}[[ ]]碳酸钙 + 水。", a:["澄清石灰水","石灰水变浑浊","氢氧化钙"]},
+              {q:"碳酸不稳定，受热易分解，文字表达式：碳酸[[加热]]水 + {}。", a:["二氧化碳"]},
+              {q:"二氧化碳与灼热的碳反应，文字表达式：二氧化碳 + 碳[[高温]]{}，该反应{}热量。", a:["一氧化碳","吸收"]}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  phys:{name:"物理",units:[]},
+  math:{name:"数学",units:[]},
+  info:{name:"信息",units:[]},
+  bio:{name:"生物",units:[]}
+};
+
+/* ============================================================
+   状态与本地存储
+   ============================================================ */
+const KEY = "tnv.study.v1";
+const defaultState = () => ({ v:1, sub:"chem", lesson:null, ans:{}, stars:{}, wrong:{}, graded:{}, seen:{}, view:"lesson" });
+let S = load();
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return defaultState();
+    const o = JSON.parse(raw);
+    return Object.assign(defaultState(), o);
+  }catch(e){ return defaultState(); }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+
+/* ============================================================
+   基础工具
+   ============================================================ */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
+const esc = s => (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function normalize(s){
+  return (s||"").trim()
+    .replace(/\s+/g,"")
+    .replace(/[，,。．、；;：:！!？?"'“”‘’（）()《》〈〉【】\[\]·]/g,"")
+    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0)-65248))
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, c => "0123456789"[ "₀₁₂₃₄₅₆₇₈₉".indexOf(c) ])
+    .toLowerCase();
+}
+function answerOK(input, ansStr){
+  const variants = String(ansStr).split("|");
+  const u = normalize(input);
+  if(!u) return false;
+  return variants.some(v => normalize(v) === u);
+}
+function firstAnswer(ansStr){ return String(ansStr).split("|")[0]; }
+
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove("on"), 1800);
+}
+
+function lessonIndex(){
+  const out = [];
+  const subj = DATA[S.sub];
+  if(!subj) return out;
+  subj.units.forEach(u => u.lessons.forEach(l => out.push({u, l, sid:S.sub})));
+  return out;
+}
+function findLesson(sub, lid){
+  const subj = DATA[sub];
+  if(!subj) return null;
+  for(const u of subj.units) for(const l of u.lessons) if(l.id===lid) return {u, l, subj};
+  return null;
+}
+const keyOf = (lid, qi, bi) => lid + "|" + qi + "|" + bi;
+const itemKey = (lid, qi) => lid + "|" + qi;
+
+/* ============================================================
+   顶栏 / 侧栏
+   ============================================================ */
+function renderSubs(){
+  const box = $("#subs");
+  box.innerHTML = Object.keys(DATA).map(id=>{
+    const d = DATA[id];
+    const has = d.units.length>0;
+    return `<button class="sub-tab ${id===S.sub?"on":""} ${has?"":"dis"}" data-sub="${id}">${d.name}${has?"":"·待加"}</button>`;
+  }).join("");
+  $$(".sub-tab", box).forEach(b=>b.onclick=()=>{
+    S.sub = b.dataset.sub;
+    S.view = "lesson";
+    const idx = lessonIndex();
+    S.lesson = idx.length ? idx[0].l.id : null;
+    save(); renderAll();
+  });
+}
+
+function renderSide(){
+  const side = $("#side");
+  const subj = DATA[S.sub];
+  if(!subj || !subj.units.length){
+    side.innerHTML = `<div class="unit-name">暂无课时</div>`;
+    return;
+  }
+  side.innerHTML = subj.units.map(u=>{
+    const lessons = u.lessons.map(l=>{
+      const g = S.graded[l.id];
+      const dot = g ? (g.right/g.total >= .9 ? "g":"y") : "";
+      const cnt = l.items.length;
+      return `<button class="lesson-btn ${S.lesson===l.id?"on":""}" data-lid="${l.id}">
+        <span class="dot ${dot}"></span><span>${esc(l.name)}</span><span class="cnt">${cnt}</span>
+      </button>`;
+    }).join("");
+    return `<div class="unit"><div class="unit-name"><span>${esc(u.name)}</span></div>${lessons}</div>`;
+  }).join("");
+  $$(".lesson-btn", side).forEach(b=>b.onclick=()=>{
+    S.lesson = b.dataset.lid; S.view="lesson"; save();
+    $("#side").classList.remove("open");
+    renderAll();
+  });
+}
+
+/* ============================================================
+   题目渲染
+   ============================================================ */
+function arrowHTML(cond){
+  return `<span class="ar">${cond?`<i>${esc(cond)}</i>`:""}</span>`;
+}
+
+function itemHTML(l, qi){
+  const it = l.items[qi];
+  const parts = it.q.split(/(\[\[[^\]]*\]\]|\{\})/g);
+  let bi = 0, html = "";
+  const ans = it.a;
+  for(const p of parts){
+    if(p === "{}"){
+      const a = ans[bi]!==undefined ? ans[bi] : "";
+      const w = Math.max(3.2, Math.min(14, String(firstAnswer(a)).length*1.02 + .7));
+      html += `<input class="blank" data-lid="${l.id}" data-qi="${qi}" data-bi="${bi}"
+                 data-base="${w.toFixed(1)}" style="width:${w.toFixed(1)}em" spellcheck="false" autocomplete="off"
+                 aria-label="第${qi+1}题第${bi+1}空">`;
+      bi++;
+    }else if(p.startsWith("[[") && p.endsWith("]]")){
+      html += arrowHTML(p.slice(2,-2).trim());
+    }else{
+      html += esc(p);
+    }
+  }
+  const starred = S.stars[itemKey(l.id,qi)];
+  return `<div class="item" data-qi="${qi}" data-lid="${l.id}">
+      <span class="no">${qi+1}</span>${html}
+      <button class="star ${starred?"on":""}" data-star="${itemKey(l.id,qi)}" title="标记这题">${starred?"★":"☆"}</button>
+    </div>`;
+}
+
+function renderLesson(){
+  const main = $("#main");
+  if(!DATA[S.sub] || !DATA[S.sub].units.length){
+    main.innerHTML = `<div class="sheet"><div class="empty">
+      <h3>${esc(DATA[S.sub].name)} 还没有资料</h3>
+      把 ${esc(DATA[S.sub].name)} 的笔记发给我，我按同样格式加进来；<br>
+      五个科目共用一套错题本和保存机制。
+    </div></div>`;
+    return;
+  }
+  let lid = S.lesson;
+  if(!lid || !findLesson(S.sub, lid)){ const idx = lessonIndex(); lid = idx.length?idx[0].l.id:null; S.lesson = lid; }
+  const f = findLesson(S.sub, lid);
+  if(!f){ main.innerHTML = ""; return; }
+  const {u,l} = f;
+  const total = l.items.reduce((n,it)=>n+it.a.length,0);
+  main.innerHTML = `
+    <div class="sheet">
+      <h2 class="title">${esc(l.name)}</h2>
+      <p class="subline">${esc(u.name)} · 共 ${l.items.length} 题 / ${total} 空 · 答完点“批改”</p>
+      <div class="bar">
+        <button class="btn primary" id="btnGrade">批改</button>
+        <button class="btn" id="btnShow">显示答案</button>
+        <button class="btn" id="btnClear">清空本课</button>
+        <div class="spacer"></div>
+        <button class="btn ghost" id="btnPrint">打印</button>
+      </div>
+      <div class="score" id="score"><span class="big">—</span><span class="sub2"></span></div>
+      <div class="qs" id="qs">${l.items.map((_,i)=>itemHTML(l,i)).join("")}</div>
+    </div>
+    <div class="mbar">
+      <button class="btn" id="mShow">显示答案</button>
+      <button class="btn primary" id="mGrade">批改</button>
+    </div>`;
+  hydrate(l);
+  bindLesson(l);
+}
+
+function fitWidth(inp){
+  const base = parseFloat(inp.dataset.base) || 3.2;
+  let len = 0;
+  for(const ch of (inp.value||"")) len += (ch.charCodeAt(0) > 255 ? 1 : .55);
+  const w = Math.max(base, Math.min(20, len + 1));
+  inp.style.width = w.toFixed(1) + "em";
+}
+
+function hydrate(l){
+  $$(".blank", $("#qs")).forEach(inp=>{
+    const k = keyOf(inp.dataset.lid, +inp.dataset.qi, +inp.dataset.bi);
+    if(S.ans[k]!==undefined) inp.value = S.ans[k];
+    fitWidth(inp);
+    inp.addEventListener("input", ()=>{
+      S.ans[k] = inp.value;
+      inp.classList.remove("ok","bad");
+      fitWidth(inp);
+      const line = inp.closest(".item").querySelector(".ansline");
+      if(line) line.remove();
+      saveDebounced();
+    });
+    inp.addEventListener("keydown", e=>{
+      if(e.key==="Enter"){ e.preventDefault(); focusNext(inp); }
+    });
+  });
+}
+
+function focusNext(inp){
+  const all = $$(".blank");
+  const i = all.indexOf(inp);
+  if(i>=0 && i<all.length-1) all[i+1].focus();
+}
+
+let saveT = null;
+function saveDebounced(){ clearTimeout(saveT); saveT = setTimeout(save, 400); }
+
+function circ(n){
+  const c = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
+  return c[n] || `(${n+1})`;
+}
+/* 把一道题的标准答案以“正确答案：①…②…”附在题末 */
+function showAnsLine(itemEl, it){
+  const old = itemEl.querySelector(".ansline");
+  if(old) old.remove();
+  const line = document.createElement("div");
+  line.className = "ansline";
+  line.innerHTML = "正确答案：" + it.a.map((a,i)=>`<b>${circ(i)}${esc(firstAnswer(a))}</b>`).join('<span class="sep">·</span>');
+  itemEl.appendChild(line);
+}
+
+/* ============================================================
+   批改
+   ============================================================ */
+function grade(l){
+  let right = 0, total = 0, wrongItems = [];
+  $$(".item", $("#qs")).forEach(itemEl=>{
+    const qi = +itemEl.dataset.qi;
+    const it = l.items[qi];
+    let itemOK = true, anyWrong = false;
+    const myWrong = [];
+    $$(".blank", itemEl).forEach(inp=>{
+      const bi = +inp.dataset.bi;
+      total++;
+      const ans = it.a[bi];
+      const ok = answerOK(inp.value, ans);
+      inp.classList.toggle("ok", ok);
+      inp.classList.toggle("bad", !ok);
+      if(ok) right++;
+      else{
+        itemOK = false; anyWrong = true;
+        if(inp.value.trim()) myWrong.push(`${circ(bi)}${inp.value.trim()}`);
+      }
+    });
+    itemEl.classList.toggle("has-bad", anyWrong);
+    if(anyWrong){ wrongItems.push({qi, it}); showAnsLine(itemEl, it); }
+    else { const old = itemEl.querySelector(".ansline"); if(old) old.remove(); }
+    // 记录/维护错题本
+    const k = itemKey(l.id, qi);
+    if(itemOK){
+      if(S.wrong[k]){
+        S.wrong[k].ok = (S.wrong[k].ok||0) + 1;
+        if(S.wrong[k].ok >= 2){ delete S.wrong[k]; }
+        else { S.wrong[k].lastOK = Date.now(); }
+      }
+    }else{
+      const prev = S.wrong[k];
+      S.wrong[k] = {
+        sid:S.sub, lid:l.id, qi,
+        count:(prev?prev.count:0)+1,
+        ok:0,
+        last:Date.now(),
+        my:myWrong.join(" / ")
+      };
     }
   });
 
-  /* 透明文字在 WebKit 里量不出字宽，会让空格缩到最小宽度、答案压到邻字。
-     所以按真实排版字宽给每个空格定宽（最小宽度仍由 CSS 兜底）。 */
-  function fitBlanks(){
-    const meas = document.createElement('span');
-    meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;line-height:1;';
-    document.body.appendChild(meas);
-    document.querySelectorAll('.b').forEach(function(el){
-      const cs = getComputedStyle(el);
-      meas.style.fontFamily = cs.fontFamily;
-      meas.style.fontSize = cs.fontSize;
-      meas.style.fontWeight = cs.fontWeight;
-      meas.style.fontStyle = cs.fontStyle;
-      meas.style.letterSpacing = cs.letterSpacing;
-      meas.textContent = el.textContent;
-      const textW = meas.getBoundingClientRect().width;
-      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      el.style.width = (Math.ceil(textW + pad) + 1) + 'px';
-    });
-    meas.remove();
-  }
+  const pct = total ? Math.round(right/total*100) : 0;
+  S.graded[l.id] = { right, total, at:Date.now() };
+  save();
 
-  fitBlanks();
-  sync();
+  const box = $("#score");
+  box.classList.add("show");
+  box.className = "score show";
+  box.innerHTML = `
+    <span class="big ${pct>=90?"":"warn"}">${pct} 分</span>
+    <span class="sub2">对 ${right} / ${total} 空${total-right?`，错的 ${total-right} 空已标红并给出答案`:""}</span>
+    ${wrongItems.length?`<span class="sub2">其中 ${wrongItems.length} 道题已记入错题本</span>`:``}`;
+  renderSide();
+  updateWrongCount();
+  if(total-right===0) toast("全对，这课可以过了");
+  else toast(`已批改：${total-right} 空需要再看一眼`);
+}
+
+/* ============================================================
+   显示答案 / 清空
+   ============================================================ */
+function showAnswers(l){
+  $$(".item", $("#qs")).forEach(itemEl=>{
+    const qi = +itemEl.dataset.qi;
+    const it = l.items[qi];
+    $$(".blank", itemEl).forEach(inp=>{
+      inp.classList.remove("bad");
+      inp.classList.add("ok");
+    });
+    showAnsLine(itemEl, it);
+  });
+  toast("答案已展开，你自己写过的内容都还在");
+}
+
+function clearLesson(l){
+  const k = itemKey(l.id, 0).split("|")[0] + "|";
+  Object.keys(S.ans).forEach(kk=>{ if(kk.startsWith(k)) delete S.ans[kk]; });
+  delete S.graded[l.id];
+  save();
+  renderLesson();
+  toast("本课作答已清空");
+}
+
+/* ============================================================
+   标记页
+   ============================================================ */
+function renderMarks(){
+  const main = $("#main");
+  const keys = Object.keys(S.stars);
+  if(!keys.length){
+    main.innerHTML = `<div class="sheet">
+      <h2 class="title">标记</h2>
+      <p class="subline">点题目右侧的 ☆ 就能收藏，方便考前只看这几题</p>
+      <div class="empty">还没有标记的题。</div>
+    </div>`;
+    return;
+  }
+  const rows = keys.map(k=>{
+    const [lid, qis] = k.split("|");
+    const qi = +qis;
+    let found = null;
+    Object.keys(DATA).some(sid=>{
+      const f = findLesson(sid, lid);
+      if(f){ found = f; return true; }
+      return false;
+    });
+    if(!found) return "";
+    const it = found.l.items[qi];
+    if(!it) return "";
+    const text = it.q.replace(/\[\[[^\]]*\]\]/g,"→").replace(/\{\}/g,"＿＿");
+    return `<div class="wb-item">
+      <div class="meta"><span>${esc(found.subj.name)} · ${esc(found.l.name)}</span><span>第 ${qi+1} 题</span></div>
+      <div>${esc(text)}</div>
+      <div class="right">答案：${esc(it.a.map(a=>firstAnswer(a)).join(" / "))}</div>
+      <div class="acts">
+        <button class="mini" data-go="${found.subj.name==="化学"?"chem":""}|${lid}|${qi}">去做这题</button>
+        <button class="mini" data-unstar="${k}">取消标记</button>
+      </div>
+    </div>`;
+  }).join("");
+  main.innerHTML = `<div class="sheet">
+    <h2 class="title">标记</h2>
+    <p class="subline">共 ${keys.length} 道 · 考前翻一遍</p>
+    <div style="margin-top:8px">${rows}</div>
+  </div>`;
+  $$("[data-go]").forEach(b=>b.onclick=()=>{
+    const [,lid,qi] = b.dataset.go.split("|");
+    let sid="chem";
+    Object.keys(DATA).some(s=>{ if(findLesson(s,lid)){ sid=s; return true;} return false;});
+    S.sub=sid; S.lesson=lid; S.view="lesson"; save(); renderAll();
+    setTimeout(()=>{ const inp=$(`.blank[data-qi="${qi}"]`); if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); } },60);
+  });
+  $$("[data-unstar]").forEach(b=>b.onclick=()=>{
+    delete S.stars[b.dataset.unstar]; save(); renderAll();
+  });
+}
+
+/* ============================================================
+   错题本
+   ============================================================ */
+function updateWrongCount(){
+  $("#wcount").textContent = Object.keys(S.wrong).length;
+  $("#mcount").textContent = Object.keys(S.stars).length;
+}
+
+function renderWrongBook(){
+  const main = $("#main");
+  const rows = Object.entries(S.wrong).sort((a,b)=> (b[1].last||0)-(a[1].last||0));
+  if(!rows.length){
+    main.innerHTML = `<div class="sheet">
+      <h2 class="title">错题本</h2>
+      <p class="subline">这里只放做错过的题，保存在本机</p>
+      <div class="empty">还没有错题。<br>做完一课点“批改”，错的会自动进来。</div>
+    </div>`;
+    return;
+  }
+  const html = rows.map(([k,w])=>{
+    const f = findLesson(w.sid, w.lid);
+    if(!f) return "";
+    const it = f.l.items[w.qi];
+    const text = it.q.replace(/\[\[[^\]]*\]\]/g, "→").replace(/\{\}/g, "＿＿");
+    const right = it.a.map(a=>firstAnswer(a)).join(" / ");
+    const d = new Date(w.last||Date.now());
+    const date = `${d.getMonth()+1}/${d.getDate()}`;
+    return `<div class="wb-item">
+      <div class="meta">
+        <span>${esc(f.subj.name)} · ${esc(f.l.name)}</span>
+        <span>第 ${w.qi+1} 题</span>
+        <span class="n">错过 ${w.count} 次</span>
+        <span>${date}</span>
+      </div>
+      <div>${esc(text)}</div>
+      ${w.my?`<div class="your">你写的：${esc(w.my)}</div>`:""}
+      <div class="right">正确答案：${esc(right)}</div>
+      <div class="acts">
+        <button class="mini" data-open="${w.sid}|${w.lid}|${w.qi}">去做这课</button>
+        <button class="mini" data-rm="${k}">已掌握，移除</button>
+      </div>
+    </div>`;
+  }).join("");
+  main.innerHTML = `<div class="sheet">
+    <h2 class="title">错题本</h2>
+    <p class="subline">共 ${rows.length} 道 · 连着两次做对会自动移出</p>
+    <div class="bar"><button class="btn primary" id="wbPractice">练错的这题</button><button class="btn" id="wbClear">全部清空</button></div>
+    <div style="margin-top:10px">${html}</div>
+  </div>`;
+
+  $$("[data-open]").forEach(b=>b.onclick=()=>{
+    const [sid, lid, qi] = b.dataset.open.split("|");
+    S.sub = sid; S.lesson = lid; S.view="lesson"; save(); renderAll();
+    setTimeout(()=>{
+      const inp = $(`.blank[data-qi="${qi}"]`);
+      if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); }
+    },60);
+  });
+  $$("[data-rm]").forEach(b=>b.onclick=()=>{
+    delete S.wrong[b.dataset.rm]; save(); updateWrongCount(); renderWrongBook();
+    toast("已移出错题本");
+  });
+  $("#wbClear").onclick=()=>{
+    if(!confirm("清空全部错题记录？")) return;
+    S.wrong = {}; save(); updateWrongCount(); renderWrongBook();
+  };
+  $("#wbPractice").onclick=()=>{
+    const first = Object.values(S.wrong)[0];
+    if(!first) return;
+    S.sub = first.sid; S.lesson = first.lid; S.view="lesson"; save(); renderAll();
+    setTimeout(()=>{ const inp = $(`.blank[data-qi="${first.qi}"]`); if(inp){ inp.scrollIntoView({block:"center"}); inp.focus(); } },60);
+  };
+}
+
+/* ============================================================
+   导出
+   ============================================================ */
+function exportData(){
+  const blob = new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = `练习记录_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  toast("已导出记录 JSON");
+}
+
+/* ============================================================
+   事件
+   ============================================================ */
+function bindLesson(l){
+  $("#btnGrade").onclick = ()=>grade(l);
+  $("#btnShow").onclick = ()=>showAnswers(l);
+  const mG = $("#mGrade"), mS = $("#mShow");
+  if(mG) mG.onclick = ()=>{ grade(l); window.scrollTo({top:0,behavior:"smooth"}); };
+  if(mS) mS.onclick = ()=>showAnswers(l);
+  $("#btnClear").onclick = ()=>{ if(confirm("清空本课的作答和批改记录？")) clearLesson(l); };
+  $("#btnPrint").onclick = ()=>{ S.view="lesson"; window.print(); };
+  $$(".star").forEach(b=>b.onclick=()=>{
+    const k = b.dataset.star;
+    if(S.stars[k]) delete S.stars[k]; else S.stars[k]=1;
+    b.classList.toggle("on", !!S.stars[k]);
+    b.textContent = S.stars[k] ? "★" : "☆";
+    save(); updateWrongCount();
+  });
+  // 如果之前批改过，恢复分数条
+  const g = S.graded[l.id];
+  if(g){
+    const pct = Math.round(g.right/g.total*100);
+    const box = $("#score");
+    box.classList.add("show");
+    box.innerHTML = `<span class="big ${pct>=90?"":"warn"}">${pct} 分</span><span class="sub2">上次批改：对 ${g.right} / ${g.total} 空</span>`;
+  }
+}
+
+function renderAll(){
+  renderSubs(); renderSide(); updateWrongCount();
+  if(S.view==="wrong") renderWrongBook();
+  else if(S.view==="marks") renderMarks();
+  else renderLesson();
+  $("#btnMenu").style.display = window.innerWidth<=900 ? "inline-flex" : "none";
+}
+
+$("#btnWrong").onclick = ()=>{ S.view="wrong"; save(); renderAll(); };
+$("#btnMark").onclick = ()=>{ S.view="marks"; save(); renderAll(); };
+$("#btnExport").onclick = exportData;
+$("#btnMenu").onclick = ()=>{ $("#side").classList.toggle("open"); };
+window.addEventListener("resize", ()=>{ $("#btnMenu").style.display = window.innerWidth<=900?"inline-flex":"none"; });
+window.addEventListener("beforeunload", save);
+
+// 初始化：选上次的科目/课时（每次打开都从课时页进入）
+(function init(){
+  if(!DATA[S.sub]) S.sub = "chem";
+  S.view = "lesson";
+  const idx = lessonIndex();
+  if(!S.lesson || !findLesson(S.sub, S.lesson)) S.lesson = idx.length?idx[0].l.id:null;
+  renderAll();
+})();
 </script>
 </body>
 </html>
